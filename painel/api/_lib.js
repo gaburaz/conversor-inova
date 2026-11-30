@@ -15,7 +15,7 @@ export class HttpError extends Error {
 
 // Cria as tabelas na primeira chamada (não precisa rodar SQL na mão).
 let pronto = null;
-const VERSAO_BANCO = 10;
+const VERSAO_BANCO = 11;
 async function migrar() {
   try {
     const [v] = await sql`select v from esquema_versao limit 1`;
@@ -126,13 +126,23 @@ async function criarTabelas() {
   // v9: logo da empresa e formatação da planilha embutida
   await sql`alter table empresas add column if not exists logo text`;
   await sql`alter table empresas add column if not exists planilha_fmt jsonb`;
-  // v10: saldos que cada importação gravou (e o valor que havia antes), para o "desfazer" voltar tudo
-  await sql`alter table ext_import add column if not exists saldos_antes jsonb`;
   await sql`create table if not exists ext_import (
     id text primary key, empresa_id text not null references empresas(id) on delete cascade,
     criado timestamptz not null default now(), tipo text not null, arquivo text, banco text, ini date, fim date,
     recebidos int, novos int, repetidos int, detalhe jsonb, desfeito boolean not null default false)`;
   await sql`create index if not exists ext_import_emp on ext_import (empresa_id, criado desc)`;
+  // v10: saldos que cada importação gravou (e o valor que havia antes), para o "desfazer" voltar tudo
+  await sql`alter table ext_import add column if not exists saldos_antes jsonb`;
+  // v11: setor fiscal (parcelamentos, fechamento fiscal e obrigações acessórias), uma planilha por tipo com histórico
+  await sql`create table if not exists fiscal_planilhas (
+    id text primary key,
+    tipo text not null,
+    arquivo text,
+    enviado_em timestamptz not null default now(),
+    resumo jsonb,
+    dados jsonb not null
+  )`;
+  await sql`create index if not exists fiscal_planilhas_tipo on fiscal_planilhas (tipo, enviado_em desc)`;
   // v6: PDF anexado a uma conta a pagar (boleto, nota etc.)
   await sql`create table if not exists conta_anexos (
     conta_id text primary key references contas_pagar(id) on delete cascade,

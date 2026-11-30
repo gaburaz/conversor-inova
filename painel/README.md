@@ -10,6 +10,24 @@ Site para o consultor cadastrar empresas, enviar a planilha de conciliação de 
 - **Calendário de contas a pagar** (opcional por empresa): você cadastra os boletos no próprio site (recebedor, valor e vencimento), digitando um por um ou colando do Excel. Cada conta pode ter o **PDF do boleto ou da nota** anexado (até 3 MB); clicando no dia do calendário, você e o cliente veem as contas do dia e abrem o PDF. O cliente vê um calendário do mês, no estilo da agenda do Teams, com o dia de hoje destacado, os totais por dia e um resumo do mês. O calendário também passa no modo TV, sempre no mês atual. No celular ele aparece como uma lista por dia.
 - **Posição de clientes** (opcional por empresa): página com o total a receber, quanto está a vencer, quanto está vencido e um gráfico do valor a receber em cada banco. Os números vêm do bloco "Carteira de clientes" da aba Base Dash. A opção vem ligada para as empresas novas e para as que já existiam.
 
+## Setor fiscal
+Ao entrar, o consultor escolhe o setor: **Financeiro** (tudo o que já existia) ou **Fiscal**. Dá para trocar a qualquer momento pelo seletor no topo da barra lateral.
+
+O Fiscal tem três controles, cada um com a sua planilha:
+- **Parcelamentos** (`PARCELAMENTO.xlsx`)
+- **Fechamento fiscal** (`Fechamento Fiscal_V2.xlsx`)
+- **Obrigações acessórias** (`Controle de Declarações - 2025.xlsx`)
+
+Para atualizar, baixe a planilha do SharePoint (**Arquivo → Salvar como → Baixar uma cópia**) e arraste no quadro do controle. Todas as abas visíveis são lidas (as ocultas ficam de fora), e a versão nova vira a atual. As 20 últimas versões ficam no histórico.
+
+Na tela, cada aba vira uma tabela com:
+- busca e filtro por empresa;
+- situação colorida: verde para ok, pago, entregue, concluído etc.; laranja para pendente, em aberto ou em andamento; vermelho para atrasado, vencido ou não entregue;
+- contadores de em dia, pendentes e atrasados, que também funcionam como filtro;
+- soma das colunas de valor.
+
+Se a aba tiver uma coluna de vencimento e de situação, um item com data já passada que não está ok conta como atrasado. A **Visão geral fiscal** junta os números dos três controles. O setor fiscal fica só na área do consultor: os clientes não veem.
+
 O site aceita dois modelos de planilha: o de conciliação (abas **DRE FINANCEIRO** e **Base Dash**) e o de relatório gerencial (abas **D.R.E Gerencial**, **DASH** e, quando houver aplicações, **SALDOS E APLICAÇÕES**). A planilha é lida no navegador. O servidor guarda só o painel já processado (em JSON), e o arquivo original não fica salvo.
 
 ---
@@ -74,10 +92,12 @@ api/empresas.js    cadastro de empresas (consultor)
 api/relatorios.js  envios de planilha e histórico (consultor)
 api/contas.js      contas a pagar (consultor)
 api/contratos.js   contratos e parcelas (consultor)
+api/fiscal.js      planilhas do setor fiscal (parcelamentos, fechamento, obrigações)
 api/publico.js     dados do painel e do calendário para o link do cliente (com senha)
 public/index.html  área do consultor      (+ admin.js)
 public/cliente.html painel do cliente     (+ cliente.js)
 public/report.js   leitura da planilha e montagem do painel (gráficos, DRE)
+public/fiscal.js   setor fiscal: leitura das planilhas, tabelas, filtros e situação
 public/styles.css  visual
 ```
 

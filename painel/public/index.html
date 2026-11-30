@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<title>Evolução Financeira · Painel do consultor</title>
+<title>Inova com Valor · Painel do consultor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="/img/favicon.png">
@@ -18,14 +18,25 @@
 <body class="is-admin">
 <header class="top"><div class="topin">
   <button class="sidebtn" id="bSide" type="button" title="Mostrar ou esconder a barra lateral" aria-label="Barra lateral" data-ic="side"></button>
-  <a class="brandmini" href="#"><img class="ic" src="/img/icone.png" alt=""><img class="wm" src="/img/marca.png" alt="inova com valor"><span class="app">Evolução Financeira</span></a>
+  <a class="brandmini" href="#" title="Escolher setor"><img class="ic" src="/img/icone.png" alt=""><img class="wm" src="/img/marca.png" alt="inova com valor"><span class="app" id="appNome">Evolução Financeira</span></a>
   <div class="topright"><button class="tembtn" id="bTema" type="button" aria-label="Tema"></button><span class="pill">Modo consultor</span><button class="btn sm" id="bSair" hidden>Sair</button></div>
 </div></header>
 
 <aside class="side" id="side" aria-label="Navegação">
-  <label class="sbbusca"><span data-ic="search"></span><input id="sbBusca" type="search" placeholder="Buscar empresa" autocomplete="off"></label>
+  <div class="seg sbsetor" id="sbSetor" role="tablist" aria-label="Setor"><button type="button" data-s="financeiro">Financeiro</button><button type="button" data-s="fiscal">Fiscal</button></div>
+  <label class="sbbusca" id="sbBuscaBox"><span data-ic="search"></span><input id="sbBusca" type="search" placeholder="Buscar empresa" autocomplete="off"></label>
   <nav class="sbnav">
-    <a class="sbi" href="#" id="sbHome" data-ic="home"><span>Visão geral</span></a>
+    <div id="sbFis" hidden>
+      <a class="sbi" href="#fiscal" data-fis="" data-ic="home"><span>Visão geral fiscal</span></a>
+      <div class="sbh"><span>Controles</span></div>
+      <a class="sbi" href="#fiscal/parcelamento" data-fis="parcelamento" data-ic="coin"><span>Parcelamentos</span><em id="sbFisN-parcelamento"></em></a>
+      <a class="sbi" href="#fiscal/fechamento" data-fis="fechamento" data-ic="check"><span>Fechamento fiscal</span><em id="sbFisN-fechamento"></em></a>
+      <a class="sbi" href="#fiscal/obrigacoes" data-fis="obrigacoes" data-ic="doc"><span>Obrigações acessórias</span><em id="sbFisN-obrigacoes"></em></a>
+      <div class="sbh"><span id="sbFisAbasT">Abas da planilha</span></div>
+      <div id="sbFisAbas"></div>
+    </div>
+    <div id="sbFin">
+    <a class="sbi" href="#financeiro" id="sbHome" data-ic="home"><span>Visão geral</span></a>
     <div class="sbh"><span>Empresas</span><button type="button" id="sbNova" title="Nova empresa" data-ic="plus"></button></div>
     <div id="sbEmp"></div>
     <div id="sbEmpNav" hidden>
@@ -38,6 +49,7 @@
       <a class="sbi" href="#" id="sbLink" data-ic="link"><span>Link do cliente</span></a>
       <div class="sbh"><span>Painel do cliente</span></div>
       <div id="sbPaginas"></div>
+    </div>
     </div>
   </nav>
   <div class="sbfoot"><button type="button" class="sbi" id="sbSair" data-ic="out"><span>Sair</span></button></div>
@@ -56,6 +68,43 @@
     <button class="btn primary" type="submit" id="bEntrar">Entrar</button>
   </form>
 
+  <section id="v-setor" class="setores" hidden>
+    <div class="setorhead"><img src="/img/logo.png" alt="inova com valor"><h1>Para onde vamos hoje?</h1><p>Escolha o setor. Dá para trocar a qualquer momento pela barra lateral.</p></div>
+    <div class="setorgrid">
+      <a class="setorcard" href="#financeiro" style="--c:#902884">
+        <div class="oic big" data-ic="chart"></div>
+        <h2>Financeiro</h2>
+        <p>Empresas, planilhas de conciliação, painéis dos clientes, contas a pagar, contratos e extratos.</p>
+        <span class="go">Entrar no financeiro →</span>
+      </a>
+      <a class="setorcard" href="#fiscal" style="--c:#566BAF">
+        <div class="oic big" data-ic="doc"></div>
+        <h2>Fiscal</h2>
+        <p>Parcelamentos, fechamento fiscal e controle de obrigações acessórias.</p>
+        <span class="go">Entrar no fiscal →</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="v-fiscal" hidden>
+    <div class="pagehead">
+      <div><h1 id="fisTit">Fiscal</h1><p id="fisSub">Parcelamentos, fechamento fiscal e obrigações acessórias.</p></div>
+      <div class="seg fistabs" id="fisTabs"><button data-t="">Visão geral</button><button data-t="parcelamento">Parcelamentos</button><button data-t="fechamento">Fechamento</button><button data-t="obrigacoes">Obrigações</button></div>
+    </div>
+    <div id="fisHome"></div>
+    <div id="fisTipo" hidden>
+      <div class="adminrow fisrow">
+        <div class="drop" id="fisDrop">
+          <input type="file" id="fisFile" accept=".xlsx,.xlsm,.xlsb,.xls,.csv" hidden>
+          <div class="ico">⬆</div>
+          <div><b id="fisDropT">Arraste a planilha atualizada aqui</b><span id="fisDropS">ou clique para escolher (.xlsx). No SharePoint use Arquivo → Salvar como → Baixar uma cópia. Todas as abas são lidas e a versão nova vira a atual.</span></div>
+        </div>
+        <div class="hist"><h3>Versões enviadas</h3><ul id="fisHist"></ul></div>
+      </div>
+      <div id="fisView"></div>
+    </div>
+  </section>
+
   <section id="v-home" hidden>
     <div class="pagehead">
       <div><h1 id="hOla">Visão geral</h1><p>Cadastre o cliente, envie a planilha do mês e mande o link do painel para ele.</p></div>
@@ -68,7 +117,7 @@
   </section>
 
   <section id="v-emp" hidden>
-    <a href="#" class="back">← Todas as empresas</a>
+    <a href="#financeiro" class="back">← Todas as empresas</a>
     <div class="emphead">
       <div class="eid"><div class="av" id="eAv"></div><div><h1 id="eNome"></h1><p id="eMeta"></p></div></div>
       <div class="eact">
@@ -199,5 +248,6 @@
 <script defer src="/report.js"></script>
 <script defer src="/admin.js"></script>
 <script defer src="/extratos.js"></script>
+<script defer src="/fiscal.js"></script>
 </body>
 </html>

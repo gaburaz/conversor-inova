@@ -25,7 +25,18 @@ const avHTML = (e, cls='av', tag='div') => e && e.logo ? `<${tag} class="${cls} 
 function porAv(el, e){ el.classList.toggle('logo', !!(e && e.logo)); el.style.setProperty('--c', corDe(e)); el.innerHTML = e && e.logo ? `<img src="${esc(e.logo)}" alt="">` : esc(iniciais(e && e.nome)); }
 function setStatus(t, s){ const el=$('status'); if(t==null){ el.hidden=true; return; } el.hidden=false; el.innerHTML=''; const b=document.createElement('b'); b.textContent=t; el.append(b, document.createTextNode(s||'')); }
 function showErr(msg){ $('err').textContent=msg||''; $('err').hidden=!msg; }
-function show(v){ $('vLogin').hidden=v!=='login'; $('v-home').hidden=v!=='home'; $('v-emp').hidden=v!=='emp'; if(v) setStatus(null); }
+function show(v){
+  $('vLogin').hidden=v!=='login'; $('v-home').hidden=v!=='home'; $('v-emp').hidden=v!=='emp';
+  $('v-setor').hidden=v!=='setor'; $('v-fiscal').hidden=v!=='fiscal'; if(v) setStatus(null);
+  // setor atual: muda a barra lateral e o nome no topo
+  const fis = v==='fiscal', logado = v && v!=='login';
+  document.body.classList.toggle('has-side', !!logado && v!=='setor');
+  document.body.classList.toggle('setor-fiscal', fis);
+  $('sbFis').hidden=!fis; $('sbFin').hidden=fis; $('sbBuscaBox').hidden=fis;
+  [...$('sbSetor').children].forEach(b=>b.classList.toggle('on', b.dataset.s===(fis?'fiscal':'financeiro')));
+  $('appNome').textContent = fis ? 'Fiscal' : v==='setor' ? 'Painel do consultor' : 'Evolução Financeira';
+  if(v==='home') document.title='Financeiro · Painel do consultor';
+}
 function confirmar(title, text, ok='Excluir'){
   return new Promise(res=>{
     $('cT').textContent=title; $('cS').textContent=text; $('cYes').textContent=ok; $('mConf').hidden=false;
@@ -51,7 +62,7 @@ $('bSair').onclick = async () => { try{ await api('login',{method:'DELETE'}); }c
 })();
 let iniciado=false;
 function iniciar(){
-  $('bSair').hidden=false; document.body.classList.add('has-side');
+  $('bSair').hidden=false;
   if(!st.empresas.length) carregarEmpresas();
   if(!iniciado){ window.addEventListener('hashchange', rotear); iniciado=true; }
   rotear();
@@ -59,7 +70,10 @@ function iniciar(){
 function rotear(){
   const h=location.hash.slice(1); fecharLateralMobile();
   if(/^e-[a-z0-9]+$/.test(h)) return abrirEmpresa(h.slice(2));
-  fecharEmpresa(); show('home'); carregarEmpresas(); carregarAgenda();
+  fecharEmpresa();
+  if(h==='fiscal' || h.startsWith('fiscal/')){ show('fiscal'); return abrirFiscal(h.slice(7)); }
+  if(h!=='financeiro'){ show('setor'); document.title='Inova com Valor · Painel do consultor'; return; }
+  show('home'); carregarEmpresas(); carregarAgenda();
 }
 
 /* ---------- lista de empresas ---------- */
@@ -157,7 +171,7 @@ $('bDelEmp').onclick = async () => {
   if(!emp) return;
   $('mEmp').hidden=true;
   if(!await confirmar('Excluir '+emp.nome+'?','A empresa, todas as planilhas enviadas e o link do cliente deixam de existir. Não dá para desfazer.')) return;
-  try{ await api('empresas?id='+emp.id,{method:'DELETE'}); location.hash=''; toast('Empresa excluída'); }catch(e){ falha(e); }
+  try{ await api('empresas?id='+emp.id,{method:'DELETE'}); location.hash='financeiro'; toast('Empresa excluída'); }catch(e){ falha(e); }
 };
 
 /* ---------- página da empresa ---------- */
@@ -534,7 +548,8 @@ $('fGerar').onsubmit = async ev => {
 /* ---------- barra lateral e visão geral ---------- */
 prepararLateral();
 vigiarPaginas($('sbPaginas'));
-$('sbHome').onclick = ev => { ev.preventDefault(); location.hash=''; };
+$('sbHome').onclick = ev => { ev.preventDefault(); location.hash='financeiro'; };
+$('sbSetor').onclick = ev => { const b=ev.target.closest('button'); if(!b) return; fecharLateralMobile(); location.hash = b.dataset.s; };
 $('sbNova').onclick = () => { fecharLateralMobile(); abrirForm(null); };
 $('sbSair').onclick = () => $('bSair').click();
 $('sbLink').onclick = ev => { ev.preventDefault(); fecharLateralMobile(); $('bShare').click(); $('shareBox').scrollIntoView({behavior:'smooth', block:'center'}); };
@@ -543,6 +558,7 @@ $('sbBusca').addEventListener('input', desenharLateral);
 
 function desenharLateral(){
   const q = norm($('sbBusca').value), box = $('sbEmp'), atual = st.emp && st.emp.id;
+  if(!$('v-fiscal').hidden) return;
   const lista = st.empresas.filter(e=>!q || norm(e.nome).includes(q));
   box.innerHTML = lista.length ? '' : `<div class="sbvazio">${st.empresas.length ? 'Nenhuma empresa encontrada.' : 'Nenhuma empresa ainda.'}</div>`;
   for(const e of lista){

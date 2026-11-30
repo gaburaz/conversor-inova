@@ -1476,3 +1476,78 @@ table.xlmini{border-collapse:collapse;width:100%;font-size:12.5px;font-variant-n
 
 /* escala padrão de 90% no computador (fica mais confortável); celular, TV e impressão em 100% */
 @media screen and (min-width:1100px){ :root{zoom:.9} :root:has(body.tv){zoom:1} }
+
+/* =====================================================================
+   SETORES (escolha Financeiro / Fiscal) E SETOR FISCAL
+   ===================================================================== */
+.setores{max-width:860px;margin:30px auto 0}
+.setorhead{text-align:center;margin-bottom:26px}
+.setorhead img{height:46px;margin-bottom:18px}
+.setorhead h1{font-size:30px;font-weight:700;letter-spacing:-.03em}
+.setorhead p{color:var(--muted);font-size:14.5px;margin-top:6px}
+.setorgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.setorcard{display:flex;flex-direction:column;gap:10px;background:var(--card);border-radius:22px;padding:26px 24px;box-shadow:var(--sh-2);border-top:4px solid var(--c);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.setorcard:hover{transform:translateY(-3px);box-shadow:var(--sh-3)}
+.setorcard .oic.big{--c:inherit;margin-bottom:6px}
+.setorcard h2{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.setorcard p{font-size:14px;color:var(--muted);line-height:1.5;flex:1}
+.setorcard .go{font-weight:600;font-size:14px;color:var(--c)}
+@media (max-width:700px){ .setorgrid{grid-template-columns:1fr} .setorhead h1{font-size:24px} }
+
+/* troca de setor na barra lateral */
+.sbsetor{display:flex;margin:0 0 10px}
+.sbsetor button{flex:1;border:0;cursor:pointer;font:inherit;font-size:13px;padding:6px 8px}
+.sbi em.alerta{color:#c93400;font-weight:600}
+
+/* abas do fiscal */
+.fistabs{display:inline-flex;flex-wrap:wrap}
+.fistabs button{border:0;cursor:pointer;font:inherit;font-size:13px}
+.fisrow{margin-bottom:16px}
+.fiscards .av svg{width:22px;height:22px}
+.fismk{grid-template-columns:repeat(3,1fr)}
+.fismk b.ok{color:#248a3d} .fismk b.pend{color:#c93400} .fismk b.atr{color:#d70015}
+.fisbar{display:flex;height:6px;border-radius:99px;overflow:hidden;background:var(--fill)}
+.fisbar i{display:block;height:100%}
+.fisbar .ok{background:#34c759} .fisbar .pend{background:#ff9500} .fisbar .atr{background:#ff3b30}
+.fisaviso{background:#fff8e6;color:#8a4b00;border-radius:12px;padding:10px 14px;font-size:13px;margin-bottom:12px}
+.fisaviso a{font-weight:600;text-decoration:underline}
+.fisabas{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:thin}
+.fisabas button{flex:none;border:0;cursor:pointer;font:inherit;font-size:13px;padding:7px 13px;border-radius:980px;background:var(--fill);color:var(--ink);display:inline-flex;gap:6px;align-items:center}
+.fisabas button.on{background:var(--tint);color:#fff;font-weight:600}
+.fisabas em{font-style:normal;font-size:11px;font-weight:700;background:#ff3b30;color:#fff;border-radius:99px;padding:1px 6px}
+.fiscard{background:var(--card);border-radius:22px;box-shadow:var(--sh-2);padding:16px 18px;min-width:0}
+.fistit{font-size:13px;color:var(--muted);margin-bottom:10px}
+.fistit div:first-child{font-size:15px;font-weight:600;color:var(--ink)}
+.fiskpis{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.fiskpi{flex:1 1 140px;min-width:0;text-align:left;border:0;font:inherit;color:var(--ink);background:var(--bg);border-radius:14px;padding:10px 12px;border-left:4px solid var(--c);cursor:default}
+.fiskpi[data-cls]{cursor:pointer}
+.fiskpi[data-cls]:hover{filter:brightness(.97)}
+.fiskpi.on{box-shadow:0 0 0 2px var(--c)}
+.fiskpi span{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fiskpi b{display:block;font-size:20px;font-weight:700;letter-spacing:-.02em;margin-top:2px;white-space:nowrap}
+.fiskpi b small{font-size:12px;font-weight:500;color:var(--muted)}
+.fisfil{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.fisbusca{display:flex;align-items:center;gap:6px;background:var(--bg);border-radius:10px;padding:0 10px;flex:1 1 240px;max-width:420px}
+.fisbusca span{color:var(--muted);display:flex}
+.fisbusca input{border:0;background:transparent;font:inherit;font-size:13.5px;padding:8px 0;width:100%;color:var(--ink);outline:none}
+.fisfil select{font:inherit;font-size:13px;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:280px}
+.fisinfo{margin-left:auto;font-size:12px;color:var(--muted)}
+.fisscroll{overflow:auto;max-height:70vh;border-radius:12px;border:1px solid var(--line)}
+.fistab{border-collapse:separate;border-spacing:0;font-size:12.5px;width:100%}
+.fistab th{position:sticky;top:0;z-index:1;background:var(--bg);color:var(--muted);font-weight:600;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.fistab td{padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap;max-width:340px;overflow:hidden;text-overflow:ellipsis}
+.fistab td.num,.fistab th.num{text-align:right;font-variant-numeric:tabular-nums}
+.fistab td.emp{font-weight:600}
+.fistab tr:hover td{background:var(--tint-cl)}
+.fistab tr.r-atr td:first-child{box-shadow:inset 3px 0 0 #ff3b30}
+.fistab tr.r-pend td:first-child{box-shadow:inset 3px 0 0 #ff9500}
+.fistab tr.r-ok td:first-child{box-shadow:inset 3px 0 0 #34c759}
+.fisst{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px}
+.fisst.ok{background:rgba(52,199,89,.15);color:#1d7a35}
+.fisst.pend{background:rgba(255,149,0,.16);color:#a35400}
+.fisst.atr{background:rgba(255,59,48,.14);color:#c4170c}
+:root[data-theme="dark"] .fisst.ok{color:#7ee09a} :root[data-theme="dark"] .fisst.pend{color:#ffc069} :root[data-theme="dark"] .fisst.atr{color:#ff8a80}
+:root[data-theme="dark"] .fisaviso{background:#3a2f14;color:#ffd58a}
+:root[data-theme="dark"] .fismk b.ok{color:#7ee09a} :root[data-theme="dark"] .fismk b.pend{color:#ffc069} :root[data-theme="dark"] .fismk b.atr{color:#ff8a80}
+@media (max-width:700px){ .fisinfo{margin-left:0;width:100%} .fiskpi{flex-basis:120px} }
+.fistab td{text-align:left}
