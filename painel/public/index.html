@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Evolução Financeira · Painel do consultor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<meta name="theme-color" content="#902884">
+<script>try{var t=localStorage.getItem('tema');document.documentElement.dataset.theme=(t==='escuro'||(t!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches))?'dark':'light'}catch(e){}</script>
+<link rel="stylesheet" href="/styles.css">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body class="is-admin">
+<header class="top"><div class="topin">
+  <button class="sidebtn" id="bSide" type="button" title="Mostrar ou esconder a barra lateral" aria-label="Barra lateral" data-ic="side"></button>
+  <a class="brandmini" href="#"><img class="ic" src="/img/icone.png" alt=""><img class="wm" src="/img/marca.png" alt="inova com valor"><span class="app">Evolução Financeira</span></a>
+  <div class="topright"><button class="tembtn" id="bTema" type="button" aria-label="Tema"></button><span class="pill">Modo consultor</span><button class="btn sm" id="bSair" hidden>Sair</button></div>
+</div></header>
+
+<aside class="side" id="side" aria-label="Navegação">
+  <label class="sbbusca"><span data-ic="search"></span><input id="sbBusca" type="search" placeholder="Buscar empresa" autocomplete="off"></label>
+  <nav class="sbnav">
+    <a class="sbi" href="#" id="sbHome" data-ic="home"><span>Visão geral</span></a>
+    <div class="sbh"><span>Empresas</span><button type="button" id="sbNova" title="Nova empresa" data-ic="plus"></button></div>
+    <div id="sbEmp"></div>
+    <div id="sbEmpNav" hidden>
+      <div class="sbh"><span id="sbEmpNome">Nesta empresa</span></div>
+      <a class="sbi" href="#" data-ir="adminrow" data-ic="upload"><span>Planilha e histórico</span></a>
+      <a class="sbi" href="#" data-ir="extBox" data-ic="bank"><span>Extratos bancários</span></a>
+      <a class="sbi" href="#" data-ir="contasBox" data-ic="cal"><span>Contas a pagar</span></a>
+      <a class="sbi" href="#" data-ir="contratosBox" data-ic="sign"><span>Contratos</span></a>
+      <a class="sbi" href="#" data-ir="repBox" data-ic="users"><span>Repasses</span></a>
+      <a class="sbi" href="#" id="sbLink" data-ic="link"><span>Link do cliente</span></a>
+      <div class="sbh"><span>Painel do cliente</span></div>
+      <div id="sbPaginas"></div>
+    </div>
+  </nav>
+  <div class="sbfoot"><button type="button" class="sbi" id="sbSair" data-ic="out"><span>Sair</span></button></div>
+</aside>
+<div class="sideveu" id="sideVeu"></div>
+
+<main>
+  <div id="status" class="status"><b>Carregando…</b>Conectando ao painel.</div>
+
+  <form class="login" id="vLogin" hidden autocomplete="on">
+    <img class="loginlogo" src="/img/logo.png" alt="inova com valor">
+    <h1>Área do consultor</h1>
+    <p>Os clientes não entram por aqui: eles abrem pelo link e pela senha de cada empresa.</p>
+    <label class="fld"><span>Senha</span><input type="password" id="iSenha" autocomplete="current-password" required></label>
+    <div class="msg" id="loginMsg"></div>
+    <button class="btn primary" type="submit" id="bEntrar">Entrar</button>
+  </form>
+
+  <section id="v-home" hidden>
+    <div class="pagehead">
+      <div><h1 id="hOla">Visão geral</h1><p>Cadastre o cliente, envie a planilha do mês e mande o link do painel para ele.</p></div>
+      <button class="btn primary" id="bNova">+ Nova empresa</button>
+    </div>
+    <div id="ovw"></div>
+    <div id="calGeral" class="calgeral"></div>
+    <div class="sec2" id="cardsTit"><h2>Empresas</h2><span id="cardsSub"></span></div>
+    <div id="cards" class="cards"></div>
+  </section>
+
+  <section id="v-emp" hidden>
+    <a href="#" class="back">← Todas as empresas</a>
+    <div class="emphead">
+      <div class="eid"><div class="av" id="eAv"></div><div><h1 id="eNome"></h1><p id="eMeta"></p></div></div>
+      <div class="eact">
+        <button class="btn" id="bEdit">Editar</button>
+        <button class="btn primary" id="bShare">Copiar link do cliente</button>
+      </div>
+    </div>
+    <div class="sharebox" id="shareBox" hidden>
+      <b>Link do painel deste cliente</b>
+      <div class="row"><input id="shareInput" readonly><button class="btn sm" id="bCopy2">Copiar</button></div>
+      <span id="shareSenha"></span> O cliente vê só o painel desta empresa. Se o link vazar ou o contrato acabar,
+      <a href="#" id="bNovoLink" style="color:var(--roxo);font-weight:600;text-decoration:underline">gere um link novo</a> (o antigo para de funcionar) ou troque a senha em <b>Editar</b>.
+    </div>
+    <div class="adminrow" id="adminrow">
+      <div class="drop" id="drop">
+        <input type="file" id="file" accept=".xlsb,.xlsx,.xlsm,.xls" hidden>
+        <div class="ico">⬆</div>
+        <div><b id="dropT">Arraste a planilha nova aqui</b><span>ou clique para escolher · .xlsb ou .xlsx com as abas <b style="display:inline;font-size:inherit">DRE FINANCEIRO</b> e <b style="display:inline;font-size:inherit">Base Dash</b>. Ela vira a versão atual e o cliente vê na hora.</span></div>
+      </div>
+      <div class="hist"><h3>Histórico de envios</h3><ul id="histList"></ul></div>
+    </div>
+    <div class="contasbox" id="contasBox" hidden>
+      <div class="cbh"><h3>Contas a pagar</h3><span class="cbs" id="cbResumo"></span><button class="btn sm" id="bColar" type="button">Colar do Excel</button></div>
+      <table class="ctab">
+        <thead><tr><th>Recebedor</th><th class="cv2">Valor (R$)</th><th class="cd2">Vencimento</th><th class="cpdf">PDF</th><th class="ca"></th></tr></thead>
+        <tbody><tr class="novo"><td><input id="nRec" maxlength="120" placeholder="Nome do recebedor"></td><td class="cv2"><input id="nVal" inputmode="decimal" placeholder="0,00"></td><td class="cd2"><input id="nData" type="date"></td><td class="cpdf"><small class="hint" style="margin:0">depois de adicionar</small></td><td class="ca"><button class="btn sm primary" id="bAddConta" type="button">+<span class="lbl"> Adicionar</span></button></td></tr></tbody>
+      </table>
+      <div class="cscroll"><table class="ctab"><tbody id="cLista"></tbody></table></div>
+      <input type="file" id="pdfFile" accept="application/pdf,.pdf" hidden>
+      <small class="hint">Mostra as contas dos últimos 90 dias em diante. Cada alteração salva sozinha e já aparece no calendário do cliente. Anexe o PDF do boleto ou da nota (até 3 MB): o cliente vê clicando no dia do calendário.</small>
+    </div>
+    <div class="ctrbox" id="contratosBox" hidden>
+      <div class="cbh"><h3>Contratos</h3><span class="cbs" id="ctrResumo"></span><button class="btn sm primary" id="bNovoCtr" type="button">+ Novo contrato</button></div>
+      <div id="ctrLista"></div>
+      <small class="hint">Cada linha é uma parcela (data e valor). As parcelas com data passada contam como pagas, e a previsão do cliente se atualiza sozinha.</small>
+    </div>
+    <div class="ctrbox" id="repBox" hidden>
+      <div class="cbh"><h3>Repasses a fornecedores</h3><span class="cbs" id="repResumo"></span>
+        <label class="repprazo">Prazo <input id="repPrazo" type="number" min="1" max="60"> dias úteis</label>
+        <input type="file" id="repFile" accept=".xlsx,.xlsb,.xlsm,.xls,.csv" hidden>
+        <button class="btn sm primary" id="bRepImp" type="button">Importar planilha</button></div>
+      <div class="repdrop" id="repDrop"><b>Arraste aqui a planilha de controle de repasses</b><span>Precisa das colunas <b>Valor</b> e <b>Data Solicitado</b>; também lê Status, Repasse (OK), Data do pagamento e Banco. Cada importação substitui a anterior. CPF, agência, conta e PIX dos fornecedores não são enviados.</span></div>
+      <div id="repLista"></div>
+      <small class="hint" id="repInfo">O prazo de pagamento é contado em dias úteis a partir da solicitação (sem fins de semana e feriados nacionais, bancários e da cidade de São Paulo).</small>
+    </div>
+    <div class="ctrbox extbox" id="extBox" hidden>
+      <div class="cbh"><h3>Extratos bancários</h3><span class="cbs" id="extResumo"></span>
+        <input type="file" id="extFile" accept=".xls,.xlsx,.csv,.txt" multiple hidden>
+        <input type="file" id="extPlan" accept=".xlsb,.xlsx,.xlsm,.xls" hidden>
+        <button class="btn sm primary" id="bExtAbrir" type="button">Abrir planilha</button>
+        <button class="btn sm" id="bExtPlan" type="button">Importar planilha de referência</button>
+        <button class="btn sm primary" id="bExtGerar" type="button">Atualizar painel</button></div>
+      <div class="repdrop" id="extDrop"><b>Arraste aqui os extratos baixados do banco</b><span>BB, Sicredi, Stone e Cora, do jeito que o banco gera (Excel ou CSV). Pode mandar vários de uma vez e períodos repetidos: o que já foi importado é reconhecido e não duplica. O painel é atualizado sozinho.</span></div>
+      <div id="extBancos" class="extbancos"></div>
+      <div id="extPend"></div>
+      <details class="extsec"><summary>Faturamento e rendimentos por mês</summary><div id="extMeses"></div></details>
+      <details class="extsec"><summary>Saldos iniciais das contas</summary><div id="extSaldos"></div></details>
+      <details class="extsec"><summary>Posição de clientes</summary>
+        <div class="extcart"><label>Banco <select id="extCartBanco"></select></label>
+          <textarea id="extCartTxt" placeholder="Cole aqui as colunas copiadas do Excel: nome · classificação · vencimento · valor"></textarea>
+          <div class="mact" style="margin-top:8px"><small class="hint" id="extCartInfo" style="margin:0 auto 0 0"></small><button class="btn sm primary" id="bExtCart" type="button">Salvar carteira</button></div>
+          <small class="hint">Cada vez que você cola, a carteira daquele banco é substituída. "Recebido" (ou pago) conta como recebido; com vencimento passado conta como vencido; o resto, em aberto.</small></div></details>
+    </div>
+    <div class="err" id="err" hidden></div>
+    <div class="toolbar" id="tbar" hidden>
+      <div class="seg" id="mode"><button data-m="mensal" class="on">Mensal</button><button data-m="trimestral">Trimestral</button><button data-m="anual">Anual</button></div>
+      <label>Mês <select id="month"></select></label>
+      <span class="fileinfo" id="fileinfo"></span>
+      <button class="btn sm" id="bPdf">Baixar PDF</button>
+    </div>
+    <div class="empty" id="empty" hidden></div>
+    <div id="report"></div>
+  </section>
+</main>
+
+<div class="modal" id="mEmp" hidden><form class="mbox" id="fEmp" autocomplete="off">
+  <h2 id="mEmpT">Nova empresa</h2>
+  <p class="s">Os dados aparecem no card e no topo do painel do cliente.</p>
+  <label class="fld"><span>Nome da empresa *</span><input id="iNome" required maxlength="80"></label>
+  <label class="fld"><span>CNPJ</span><input id="iCnpj" maxlength="20" inputmode="numeric" placeholder="00.000.000/0000-00"></label>
+  <label class="fld"><span>Responsável / contato</span><input id="iCont" maxlength="80"></label>
+  <label class="fld"><span id="lSenha">Senha do cliente *</span>
+    <div class="pwrow"><input id="iSenhaCli" type="text" maxlength="64" autocomplete="off" placeholder="mín. 4 caracteres"><button type="button" class="btn" id="bGerar">Gerar</button></div>
+    <small class="hint" id="hSenha">É a senha que o cliente digita para abrir o painel. Anote antes de salvar: por segurança ela não fica visível depois.</small></label>
+  <label class="chk"><input type="checkbox" id="iPos" checked><span>Incluir <b>Posição de clientes</b><small>Página com quanto há a receber em cada banco (em aberto + vencido).</small></span></label>
+  <label class="chk"><input type="checkbox" id="iContas"><span>Incluir <b>Calendário de contas a pagar</b><small>Você cadastra os boletos (recebedor, valor e data) e o cliente vê um calendário, que também passa no modo TV.</small></span></label>
+  <label class="chk"><input type="checkbox" id="iExtratos"><span>Painel a partir dos <b>extratos bancários</b><small>Em vez da planilha pronta, você arrasta os extratos do banco e o site classifica e monta o painel (com as regras da planilha de conciliação).</small></span></label>
+  <label class="chk"><input type="checkbox" id="iRepasses"><span>Incluir <b>Repasses a fornecedores</b><small>Para quem paga fornecedores depois de uma solicitação (ex.: brechó com peças consignadas). Você importa a planilha de controle e o painel mostra o que vence, o que atrasou e o prazo real.</small></span></label>
+  <label class="chk"><input type="checkbox" id="iContratos"><span>Incluir <b>Contratos</b><small>Parcelas de contratos com previsão de pagamentos. As parcelas também entram no calendário de contas.</small></span></label>
+  <div class="fld"><span>Cor do card</span><div class="colors" id="iCor"></div></div>
+  <div class="fld"><span>Logo da empresa</span>
+    <div class="logorow"><div class="av" id="iLogoPrev"></div>
+      <button type="button" class="btn sm" id="bLogo">Escolher imagem</button><button type="button" class="btn sm" id="bLogoDel" hidden>Remover</button>
+      <input type="file" id="iLogo" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden></div>
+    <small class="hint">Aparece no card, no topo e no painel do cliente. PNG com fundo transparente fica melhor; a imagem é reduzida automaticamente.</small></div>
+  <div class="mact">
+    <button type="button" class="btn danger left" id="bDelEmp" hidden>Excluir empresa</button>
+    <button type="button" class="btn" data-close>Cancelar</button>
+    <button type="submit" class="btn primary" id="bSave">Salvar</button>
+  </div>
+</form></div>
+
+<div class="modal" id="mColar" hidden><div class="mbox" style="max-width:560px">
+  <h2>Colar contas do Excel</h2>
+  <p class="s">Copie três colunas no Excel (recebedor, valor e vencimento) e cole abaixo. Uma conta por linha. Linhas de título são ignoradas.<br>Exemplo: <code>Enel&nbsp;&nbsp;&nbsp;1.234,56&nbsp;&nbsp;&nbsp;10/12/2026</code></p>
+  <textarea id="tColar" placeholder="Cole aqui…"></textarea>
+  <div class="msg" id="colarMsg" style="font-size:12.5px;color:var(--muted);margin-top:8px"></div>
+  <div class="mact"><button class="btn" id="bColarNao" type="button">Cancelar</button><button class="btn primary" id="bColarSim" type="button">Importar</button></div>
+</div></div>
+
+<div class="modal" id="mGerar" hidden><form class="mbox" id="fGerar">
+  <h2 id="gerarT">Gerar parcelas</h2>
+  <p class="s" id="gerarSub">Cria as parcelas mensais de uma vez. Depois você pode ajustar qualquer linha.</p>
+  <label class="fld"><span>Nome do contrato *</span><input id="gNome" maxlength="120" placeholder="Ex.: Financiamento caminhão, Consórcio Itaú" required></label>
+  <label class="fld"><span>Valor da parcela (R$) *</span><input id="gVal" inputmode="decimal" placeholder="0,00" required></label>
+  <label class="fld"><span>Início do contrato (data da 1ª parcela) *</span><input id="gData" type="date" required></label>
+  <label class="fld"><span>Total de parcelas do contrato *</span><input id="gQtd" type="number" min="1" max="360" required>
+    <small class="hint" id="gInfo">As parcelas com data passada contam como pagas e entram em "Já pago" no painel do cliente.</small></label>
+  <div class="mact"><button type="button" class="btn" id="bGerarNao">Cancelar</button><button type="submit" class="btn primary" id="bGerarSim">Gerar parcelas</button></div>
+</form></div>
+
+<div class="modal" id="mConf" hidden><div class="mbox">
+  <h2 id="cT"></h2><p class="s" id="cS"></p>
+  <div class="mact"><button class="btn" id="cNo">Cancelar</button><button class="btn danger solid" id="cYes">Excluir</button></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+<script defer src="/report.js"></script>
+<script defer src="/admin.js"></script>
+<script defer src="/extratos.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Evolução Financeira · inova com valor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<meta name="theme-color" content="#902884">
+<script>try{var t=localStorage.getItem('tema');document.documentElement.dataset.theme=(t==='escuro'||(t!=='claro'&&matchMedia('(prefers-color-scheme: dark)').matches))?'dark':'light'}catch(e){}</script>
+<link rel="stylesheet" href="/styles.css">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+<header class="top"><div class="topin">
+  <button class="sidebtn" id="bSide" type="button" title="Mostrar ou esconder a barra lateral" aria-label="Barra lateral" data-ic="side"></button>
+  <div class="brandmini"><img class="ic" src="/img/icone.png" alt=""><img class="wm" src="/img/marca.png" alt="inova com valor"><span class="app">Evolução Financeira</span></div>
+  <div class="topright"><button class="tembtn" id="bTema" type="button" aria-label="Tema"></button><button class="btn sm" id="bSair" hidden>Sair</button></div>
+</div></header>
+
+<aside class="side" id="side" aria-label="Navegação">
+  <div class="sbcli"><i class="sbav big" id="sbAv"></i><div><b id="sbNome"></b><span id="sbMeta"></span></div></div>
+  <nav class="sbnav">
+    <div class="sbh"><span>Painel</span></div>
+    <div id="sbPaginas"></div>
+    <div class="sbh"><span>Ações</span></div>
+    <button type="button" class="sbi" id="sbPdf" data-ic="pdf"><span>Baixar PDF</span></button>
+    <button type="button" class="sbi" id="sbTv" data-ic="tv"><span>Modo TV</span></button>
+  </nav>
+  <div class="sbfoot"><button type="button" class="sbi" id="sbSair" data-ic="out"><span>Sair</span></button></div>
+</aside>
+<div class="sideveu" id="sideVeu"></div>
+
+<main>
+  <div id="status" class="status"><b>Carregando…</b>Abrindo o seu painel.</div>
+
+  <form class="login" id="vSenha" hidden>
+    <img class="loginlogo" src="/img/logo.png" alt="inova com valor">
+    <div class="av logo slogo" id="sLogo" hidden></div>
+    <h1 id="sNome">Painel financeiro</h1>
+    <p>Digite a senha que você recebeu do seu consultor.</p>
+    <label class="fld"><span>Senha</span><input type="password" id="iSenha" autocomplete="current-password" required></label>
+    <div class="msg" id="sMsg"></div>
+    <button class="btn primary" type="submit" id="bEntrar">Entrar</button>
+  </form>
+
+  <section id="v-emp" hidden>
+    <div class="emphead">
+      <div class="eid"><div class="av" id="eAv"></div><div><h1 id="eNome"></h1><p id="eMeta"></p></div></div>
+    </div>
+    <div class="toolbar" id="tbar" hidden>
+      <div class="seg" id="mode"><button data-m="mensal" class="on">Mensal</button><button data-m="trimestral">Trimestral</button><button data-m="anual">Anual</button></div>
+      <label>Mês <select id="month"></select></label>
+      <label>Versão <select id="ver"></select></label>
+      <span style="margin-left:auto;display:flex;gap:8px">
+        <button class="btn sm" id="bPdf">Baixar PDF</button>
+        <button class="btn sm primary" id="bTv">▶ Modo TV</button>
+      </span>
+    </div>
+    <div class="empty" id="empty" hidden></div>
+    <div id="report"></div>
+  </section>
+</main>
+
+<div id="tvprog"></div>
+<div id="tvbar">
+  <img class="tvlogo" src="/img/logo-branca.png" alt="inova com valor">
+  <span class="tvt" id="tvTitle"></span>
+  <span class="tvc" id="tvCount"></span>
+  <button id="tvPrev" title="Anterior (←)">‹</button>
+  <button id="tvPause" title="Pausar (espaço)">❚❚</button>
+  <button id="tvNext" title="Próximo (→)">›</button>
+  <button id="tvSair" title="Sair (Esc)">Sair do modo TV</button>
+</div>
+<div class="toast" id="toast"></div>
+<script defer src="/report.js"></script>
+<script defer src="/cliente.js"></script>
+</body>
+</html>
