@@ -20,13 +20,17 @@ O Fiscal tem três controles, cada um com a sua planilha:
 
 Para atualizar, baixe a planilha do SharePoint (**Arquivo → Salvar como → Baixar uma cópia**) e arraste no quadro do controle. Todas as abas visíveis são lidas (as ocultas ficam de fora), e a versão nova vira a atual. As 20 últimas versões ficam no histórico.
 
-Na tela, cada aba vira uma tabela com:
-- busca e filtro por empresa;
-- situação colorida: verde para ok, pago, entregue, concluído etc.; laranja para pendente, em aberto ou em andamento; vermelho para atrasado, vencido ou não entregue;
-- contadores de em dia, pendentes e atrasados, que também funcionam como filtro;
-- soma das colunas de valor.
+As planilhas têm uma aba por mês. O painel abre direto no mês mais recente até hoje, e os outros meses ficam na barra de abas e na lateral. As abas "Resumo" (tabelas dinâmicas) e as listas de opções que ficam abaixo ou ao lado da tabela são ignoradas.
 
-Se a aba tiver uma coluna de vencimento e de situação, um item com data já passada que não está ok conta como atrasado. A **Visão geral fiscal** junta os números dos três controles. O setor fiscal fica só na área do consultor: os clientes não veem.
+Em cada mês há busca, filtros por empresa, responsável e status, e a situação colorida de cada empresa:
+
+| Controle | Verde (concluído) | Laranja (pendente) | Vermelho | Cinza (à parte) |
+|---|---|---|---|---|
+| Parcelamentos | Enviado | Salvo, Emitido ou STATUS em branco (a enviar) | Ocorrência | Débito automático |
+| Fechamento fiscal | Enviado, Sem Movimento | A apurar (em branco), Apurado, Conferido | Ocorrência | Apuração Suspensa, Próxima Apuração, Não é nossa |
+| Obrigações acessórias | Data na célula (entregue) | Célula em branco (falta) | — | Dispensada, Sem I.E, Matriz, Simples |
+
+A **Visão geral fiscal** junta os números do mês mais recente dos três controles. O setor fiscal fica só na área do consultor: os clientes não veem nada dele.
 
 O site aceita dois modelos de planilha: o de conciliação (abas **DRE FINANCEIRO** e **Base Dash**) e o de relatório gerencial (abas **D.R.E Gerencial**, **DASH** e, quando houver aplicações, **SALDOS E APLICAÇÕES**). A planilha é lida no navegador. O servidor guarda só o painel já processado (em JSON), e o arquivo original não fica salvo.
 

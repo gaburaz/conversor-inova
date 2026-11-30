@@ -1551,3 +1551,9 @@ table.xlmini{border-collapse:collapse;width:100%;font-size:12.5px;font-variant-n
 :root[data-theme="dark"] .fismk b.ok{color:#7ee09a} :root[data-theme="dark"] .fismk b.pend{color:#ffc069} :root[data-theme="dark"] .fismk b.atr{color:#ff8a80}
 @media (max-width:700px){ .fisinfo{margin-left:0;width:100%} .fiskpi{flex-basis:120px} }
 .fistab td{text-align:left}
+.fisbar .na{background:#c7c7cc}
+.fisst.na{background:rgba(142,142,147,.14);color:#6e6e73}
+.fisst.vazio{font-style:italic}
+.fistab tr.r-na td:first-child{box-shadow:inset 3px 0 0 #c7c7cc}
+.fistab tr.extra td{color:var(--muted);font-style:italic}
+:root[data-theme="dark"] .fisst.na{color:#aeaeb2}
